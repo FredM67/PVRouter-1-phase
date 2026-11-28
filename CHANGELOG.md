@@ -92,6 +92,11 @@ shipped `config.h`:
   hook rebuilds it on commits that change code, and skips when graphify is not installed; a merge
   driver merges it instead of a conflict. Setup in `scripts/README.md`.
 
+- **CT recorder (`dev/CtRecorder`, `analysis/ct_recorder`):** the sketch and the Python tool of
+  PVRouter-3-phase, which record the ADC chain and find the CT1 filter (`lpf_gainOldBoard` and
+  `alphaOldBoard`, or the `NewBoard` pair); builds for CT1 and CT2 on the three boards. A CT2
+  recording measures its CT for information: the firmware has no CT2 filter.
+
 ### Changed
 
 - **Older sketches in `obsolete/`:** `Mk2_fasterControl_Full`, `Mk2_fasterControl_twoLoads_temp_1`,

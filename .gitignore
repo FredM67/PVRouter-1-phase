@@ -11,6 +11,11 @@ docs/.$*.drawio.*
 **/.vscode/launch.json
 **/.vscode/ipch/
 
+# Python artifacts (analysis/)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
 # Scratch of the agents
 .superpowers/
 
