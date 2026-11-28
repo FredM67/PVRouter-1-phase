@@ -210,7 +210,7 @@ inline constexpr float lpf_gainOldBoard{ 9 };                  // filtre de la s
 inline constexpr float alphaOldBoard{ 0.0011 };
 // Nouvelle carte (NEW)
 inline constexpr float f_ctRating{ 50.0F };                    // sonde 1, réseau, en A
-inline constexpr float f_ctRatingDiverted{ 50.0F };            // sonde 2, routée, en A
+inline constexpr float f_ctRatingDiverted{ 20.0F };            // sonde 2, routée, en A
 inline constexpr float f_powerCalPerAmp{ 0.00286405F };
 inline constexpr float f_voltageCalNewBoard{ 0.888065256F };
 // Toutes les cartes
@@ -219,7 +219,7 @@ inline constexpr float f_phaseCal{ 1 };
 
 Anciennes cartes : 0,05 est un bon départ pour `f_powerCalOldBoard` et `f_powerCalDivertedOldBoard`. Si vous avez étalonné `Mk2_fasterControl_Full`, recopiez-y ses `powerCal_grid`, `powerCal_diverted` et `f_voltageCal`.
 
-Nouvelle carte universelle (rev. 6.0 et suivantes) : le facteur de puissance est donné par ampère de calibre de sonde, indiquez le courant nominal de chaque sonde dans `f_ctRating` (sonde 1) et `f_ctRatingDiverted` (sonde 2). Les valeurs par défaut conviennent aux sondes à sortie tension 333 mV, et découlent de sa conception, corrigée par l’étalonnage d’une première carte ([détails, en anglais](docs/calibration.md)) : avec elles, le routeur est en général précis à quelques pour cent sans étalonnage. Avec une sonde à sortie courant et une résistance de charge R, comme la YHDC SCT-013-000 (2000:1), `f_ctRating` = 666 / R, le courant qui donne 333 mV aux bornes de la résistance (30,3 avec 22 Ω).
+Nouvelle carte universelle (rev. 6.0 et suivantes) : le facteur de puissance est donné par ampère de calibre de sonde, indiquez le courant nominal de chaque sonde dans `f_ctRating` (sonde 1) et `f_ctRatingDiverted` (sonde 2). Les valeurs par défaut conviennent aux sondes à sortie tension 333 mV, 50 A pour la sonde 1 et 20 A pour la sonde 2, qui ne voit que les charges locales, et découlent de sa conception, corrigée par l’étalonnage d’une première carte ([détails, en anglais](docs/calibration.md)) : avec elles, le routeur est en général précis à quelques pour cent sans étalonnage. Avec une sonde à sortie courant et une résistance de charge R, comme la YHDC SCT-013-000 (2000:1), `f_ctRating` = 666 / R, le courant qui donne 333 mV aux bornes de la résistance (30,3 avec 22 Ω).
 
 L’étalonnage se fait avec le programme du routeur lui-même : les valeurs sont ainsi mesurées avec exactement le traitement avec lequel elles seront utilisées. Avec `SERIAL_OUTPUT_TYPE = SerialOutputType::HumanReadable` (dans **config.h**), il affiche toutes les 5 secondes, sur le moniteur série à 9600 bauds, la puissance au point de raccordement (`P`, en W, positive en import) et, avec la sonde 2, la puissance et l’énergie routées (`diverted <W> W, <Wh> Wh`).
 
