@@ -1139,6 +1139,63 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "314df06ad27dbe839633f94646fd491930967733",
+   "date": "2026-11-29T00:03:42+01:00",
+   "message": "feat: the CT recorder, from PVRouter-3-phase, with CT2 builds (#55)\n\n* feat: the CT recorder, from PVRouter-3-phase, with CT2 builds\n\nThe sketch (dev/CtRecorder) and the Python tool (analysis/ct_recorder) that\nrecord the router's ADC chain and find the CT filter, as in PVRouter-3-phase:\nthe same files, apart from platformio.ini and the READMEs. Six builds, the\nthree boards for CT1 and for CT2; the analysis prints lpf_gainOldBoard and\nalphaOldBoard, or the NewBoard pair, and for CT2, which the firmware does not\nfilter, the filter found for information only. A ct-recorder CI job builds\nthe six sketches and runs the native and Python tests.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* fix: the CT recorder drives D4 on the 7-segment board, CTR_LOAD_PIN\n\nThe sketch always drove D5. On the 7-segment board (PcbVersion::OLD_SEG), D5\nto D9 drive the display and the triac trigger is D4 (Robin's\nMk2_fasterControl_Full): the load never switched, and the analysis refused for\nwant of bursts with current. The load pin is now CTR_LOAD_PIN, D5 by default,\nchecked at compile time (D2 to D13, not a pin held OFF). The 7-segment builds set D4; the README says how to move it.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* chore: graph.json rebuilt after merging dev\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/314df06ad27dbe839633f94646fd491930967733",
+   "sizes": {
+    "basic": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21588,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13728,
+     "ram": 487
+    },
+    "basic, IoT": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9088,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
