@@ -20,13 +20,13 @@ Mk2_fasterControl_Full; its displays come from Mk2_fasterControl_Full as well.
 The older sketches are kept as they are, for reference, in obsolete/:
 
 - obsolete/Robin/ holds two of his single-phase sketches, Mk2_fasterControl_twoLoads_5 and
-  Mk2_fasterControl_RFdatalog_1.
+  Mk2_fasterControl_RFdatalog_1, and his raw sample tools RST_104us_dev and RST_375us_dev.
 - Mk2_fasterControl_Full, Mk2_fasterControl_twoLoads_temp_1 and
   Mk2_fasterControl_threeLoads_temp_1 are Frédéric Metrich's versions of his
   fasterControl sketches.
-- dev/ (not obsolete) holds his test and calibration tools: RST_104us_dev, RST_375us_dev,
-  RawSamplesTool_2chan, Transformer_Checker, balanceCheck_1kW, blink_dig4,
-  cal_CT1_v_meter, cal_CT2_v_CT1, cal_bothDisplays_3 and segCheck_bothDisplays.
+- dev/ (not obsolete) holds his test and calibration tools: RawSamplesTool_2chan,
+  Transformer_Checker, balanceCheck_1kW, blink_dig4, cal_CT1_v_meter, cal_CT2_v_CT1,
+  cal_bothDisplays_3 and segCheck_bothDisplays.
 
 He published his sketches on the OpenEnergyMonitor forum (summary page:
 www.openenergymonitor.org/emon/node/1757) and on www.mk2pvrouter.co.uk, for others to

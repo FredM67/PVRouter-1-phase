@@ -5,6 +5,12 @@ logs
 docs/.$*.drawio.*
 *.res.txt
 
+# PlatformIO and VS Code, in every project folder
+.pio/
+**/.vscode/.browse.c_cpp.db*
+**/.vscode/launch.json
+**/.vscode/ipch/
+
 # Scratch of the agents
 .superpowers/
 
