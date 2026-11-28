@@ -209,7 +209,7 @@ inline constexpr float lpf_gainOldBoard{ 9 };                  // CT1 filter (se
 inline constexpr float alphaOldBoard{ 0.0011 };
 // New board (NEW)
 inline constexpr float f_ctRating{ 50.0F };                    // CT1, grid, in A
-inline constexpr float f_ctRatingDiverted{ 50.0F };            // CT2, diverted, in A
+inline constexpr float f_ctRatingDiverted{ 20.0F };            // CT2, diverted, in A
 inline constexpr float f_powerCalPerAmp{ 0.00286405F };
 inline constexpr float f_voltageCalNewBoard{ 0.888065256F };
 // All boards
@@ -218,7 +218,7 @@ inline constexpr float f_phaseCal{ 1 };
 
 Old boards: 0.05 is a good start for `f_powerCalOldBoard` and `f_powerCalDivertedOldBoard`. If you calibrated `Mk2_fasterControl_Full`, copy its `powerCal_grid`, `powerCal_diverted` and `f_voltageCal` there.
 
-New universal board (rev. 6.0 and later): the power factor is given per amp of CT rating, enter the rated current of each CT in `f_ctRating` (CT1) and `f_ctRatingDiverted` (CT2). The default values suit 333 mV voltage-output CTs, and come from its design, corrected by the calibration of a first board ([how](docs/calibration.md)): with them, the router is usually accurate to a few percent without calibration. With a current-output CT and a burden resistor R, such as the YHDC SCT-013-000 (2000:1), `f_ctRating` = 666 / R, the current giving 333 mV across the burden (30.3 with 22 Ω).
+New universal board (rev. 6.0 and later): the power factor is given per amp of CT rating, enter the rated current of each CT in `f_ctRating` (CT1) and `f_ctRatingDiverted` (CT2). The default values suit 333 mV voltage-output CTs, 50 A for CT1 and 20 A for CT2, which only sees the local loads, and come from its design, corrected by the calibration of a first board ([how](docs/calibration.md)): with them, the router is usually accurate to a few percent without calibration. With a current-output CT and a burden resistor R, such as the YHDC SCT-013-000 (2000:1), `f_ctRating` = 666 / R, the current giving 333 mV across the burden (30.3 with 22 Ω).
 
 The router program itself is used for calibration, so the values are measured with exactly the processing they will be used with. With `SERIAL_OUTPUT_TYPE = SerialOutputType::HumanReadable` (in **config.h**), it prints every 5 seconds, on the serial monitor at 9600 baud, the power at the grid connection (`P`, in W, positive when importing) and, with CT2, the diverted power and energy (`diverted <W> W, <Wh> Wh`).
 
