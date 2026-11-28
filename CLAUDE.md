@@ -15,6 +15,7 @@ own, more detailed guide: [`Mk2_1phase_RFdatalog_temp/CLAUDE.md`](Mk2_1phase_RFd
 | `graphify-out/graph.json` | graphify code graph, rebuilt by the pre-commit hook; the rest of `graphify-out/` is local ([README](scripts/README.md#code-graph-graphify-optional)) |
 | `configurator/` | Browser configurator that writes `config.h` (plain JS, Node tests) |
 | `dev/` | Development and calibration sketches; not part of the build |
+| `dev/CtRecorder/`, `analysis/ct_recorder/` | CT recorder: a sketch recording the ADC chain (own PlatformIO envs and native tests, CT1 and CT2) and the Python tool that finds the CT1 filter ([README](dev/CtRecorder/README.en.md)); the same files as in PVRouter-3-phase, apart from `platformio.ini` and the READMEs; built and tested by the `ct-recorder` CI job |
 | `docs/`, `pages/` | Wiring diagrams, GitHub Pages |
 | `obsolete/` | Old code kept for reference (`Mk2_fasterControl_Full`, the single-file sketches, `Robin/`); do not update |
 

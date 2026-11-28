@@ -1,0 +1,114 @@
+# Enregistreur de TC (CT recorder)
+
+[![Français](https://img.shields.io/badge/🇫🇷%20Langue-Français-blue?style=for-the-badge)](README.md) [![English](https://img.shields.io/badge/🌍%20Language-English-red?style=for-the-badge)](README.en.md)
+
+---
+
+Un croquis autonome qui enregistre la chaîne ADC du routeur (une tension et un courant, sans calibration), et un outil Python (`analysis/ct_recorder/`) qui cherche le filtre de CT1 (`lpf_gainOldBoard` et `alphaOldBoard`, ou `lpf_gainNewBoard` et `alphaNewBoard`, dans `calibration.h`) pour votre carte. Il peut aussi conclure qu'aucun filtre n'est nécessaire.
+
+> **Pas encore testé sur une vraie carte.** Le croquis et l'outil sont vérifiés par les tests natifs, par le simulateur et par des enregistrements synthétiques, pas sur un routeur réel.
+
+## Câblage
+
+- Seule la charge de la paire enregistrée est branchée et pilotée. Les autres charges sont éteintes.
+- La charge est pilotée par la broche 5 (la première charge de la configuration livrée) sur les cartes OLED et nouvelle, par la broche 4 (la commande du triac) sur la carte à afficheur 7 segments, dont l'afficheur utilise les broches 5 à 9 ; à travers la sortie triac ou SSR à passage par zéro du routeur, pas un relais. Les broches 6 et 7 restent à l'état OFF. Pour une autre broche, réglez `-D CTR_LOAD_PIN=<broche>` dans l'environnement de `platformio.ini` (D2 à D13, ni D6 ni D7).
+- Une charge résistive (chauffe-eau) sert de référence.
+- La paire enregistrée est V/CT1, ou V/CT2 avec les environnements `_ct2`. Le firmware ne filtre que CT1 : un enregistrement de CT2 mesure son TC, pour information.
+- Le TC enregistré ne doit voir que le courant de la charge. CT1 est le TC du réseau : il voit toute la maison et l'export du PV. Placez le TC autour du seul câble d'alimentation du chauffe-eau. Sinon, enregistrez avec tout le reste éteint et sans PV (la nuit, par exemple). CT2 ne voit normalement que les charges routées.
+
+## Choisir l'environnement
+
+Un environnement par type de carte et par TC (dossier `dev/CtRecorder`), tous à 312 µs entre échantillons :
+
+| Environnement | Carte | TC enregistré |
+|---|---|---|
+| `single_phase_old_seg` | ancienne, afficheur 7 segments | CT1 (réseau) |
+| `single_phase_old_seg_ct2` | ancienne, afficheur 7 segments | CT2 (routé) |
+| `single_phase_old_oled` | ancienne, OLED | CT1 (réseau) |
+| `single_phase_old_oled_ct2` | ancienne, OLED | CT2 (routé) |
+| `single_phase_new` | nouvelle | CT1 (réseau) |
+| `single_phase_new_ct2` | nouvelle | CT2 (routé) |
+
+Il faut un jeu de valeurs par type de TC et par écart entre échantillons.
+
+## Marche à suivre
+
+Depuis la racine du dépôt. Installation de l'outil (une fois) :
+
+```bash
+pip install -r analysis/ct_recorder/requirements.txt
+```
+
+1. **Téléverser le croquis** (remplacez l'environnement) :
+
+   ```bash
+   cd dev/CtRecorder
+   pio run -e single_phase_new -t upload
+   cd ../..
+   ```
+
+   Le croquis est téléversé une fois. Chaque capture lui parle ensuite par le port série : le script de capture envoie le filtre (`--filter`) et le motif d'impulsions (`--pattern`) sous forme de commandes, puis la commande d'enregistrement, et sauve ce que le croquis renvoie. Rien n'est téléversé à nouveau entre deux captures. Sans `--pattern`, le croquis utilise son motif par défaut : 5, 10, 25 et 50 cycles secteur en marche, chacun suivi de 150 à l'arrêt. Un motif envoyé reste en place jusqu'à la réinitialisation de la carte.
+
+2. **Enregistrer sans filtre**, au moins 3 minutes (180 s) avec le motif d'impulsions par défaut :
+
+   ```bash
+   cd analysis
+   python -m ct_recorder.capture COM3 --seconds 180 -o sans_filtre.ctr
+   ```
+
+   `COM3` est le port série (500 000 bauds). Ouvrir le port peut réinitialiser la carte. Le croquis refuse alors d'enregistrer pendant 120 s, et la capture attend. Comptez donc environ 2 minutes de plus par capture. Avec `--no-wait`, la capture s'arrête avec une erreur au lieu d'attendre. Le motif se change avec `--pattern ON,OFF[,ON,OFF...]` (en cycles secteur, 8 paires au plus).
+
+3. **Analyser** :
+
+   ```bash
+   python -m ct_recorder.analyse sans_filtre.ctr --plots graphiques
+   ```
+
+   Le rapport donne le filtre trouvé et le verdict. Avec `--plots`, `switch_on.png` et `switch_off.png` montrent le courant brut, filtré et la référence pour la plus longue impulsion.
+
+4. **Vérifier avec le filtre** (valeurs données par le verdict), puis comparer :
+
+   ```bash
+   python -m ct_recorder.capture COM3 --seconds 180 --filter 0.004626 9.344 -o avec_filtre.ctr
+   python -m ct_recorder.analyse sans_filtre.ctr --compare avec_filtre.ctr
+   ```
+
+   `0.004626` et `9.344` sont des valeurs d'exemple, tirées d'un enregistrement synthétique. Utilisez celles qu'affiche votre analyse. `--filter ALPHA GAIN` est accepté pour alpha de 0,00005 à moins de 0,0625 et un gain de 0 à moins de 64. Un gain de 0 coupe le filtre (c'est l'état à la mise sous tension).
+
+## Règles à respecter
+
+- Le croquis refuse d'enregistrer (`#ERR warming up`) pendant les 120 premières secondes après la mise sous tension ou une réinitialisation. L'ouverture du port série peut réinitialiser la carte (selon la carte et le pilote). Le filtre de décalage continu du firmware se stabilise avec une constante de temps d'environ 10 s. La capture attend et réessaie, sauf avec `--no-wait`.
+- Enregistrez au moins 3 minutes avec le motif par défaut (au moins 10 impulsions environ). Avec moins, l'estimation de la constante de temps du TC n'est pas fiable.
+- Les commandes ne sont pas lues pendant un enregistrement (tampon d'entrée série de 64 octets).
+
+## Lire le résultat
+
+L'analyse mesure l'erreur d'énergie sur les cycles ON de chaque impulsion. Pour un TC linéaire, la queue à la coupure reflète l'affaissement à l'enclenchement : sur une impulsion et sa queue, l'erreur s'annule (colonne « with tail », proche de 0). Le compteur d'énergie du routeur intègre tous les cycles, donc l'affaissement du TC ne fausse pas l'énergie à long terme. Le filtre remet l'énergie dans les bons cycles, ce qui compte pour les décisions du routeur cycle par cycle.
+
+- **« no filter needed »** : l'amélioration est dans la dispersion d'une impulsion à l'autre. Laissez le gain à 0.
+- **« filter needed »** : le verdict imprime les deux lignes de votre carte à coller dans `Mk2_1phase_RFdatalog_temp/calibration.h`, ici pour une ancienne carte :
+
+  ```cpp
+  inline constexpr float lpf_gainOldBoard{ 9.344 }; /**< setting this to 0 disables this extra processing */
+  inline constexpr float alphaOldBoard{ 0.004626 };
+  ```
+
+  Ces valeurs sont des exemples, tirés d'un enregistrement synthétique. Utilisez celles qu'affiche votre analyse.
+
+- **CT2** : « a filter would help » donne le filtre trouvé pour information, le firmware n'ayant pas de filtre pour CT2.
+
+- Le décalage V/I ajusté est limité de −0,5 ms à +2 ms (36° à 50 Hz). Positif, le courant est en avance : c'est le cas normal (ordre des conversions et avance du TC). Un avertissement signale la limite haute. Un courant en retard de plus de 0,5 ms est refusé (charge sur une autre phase, ou mauvaise paire).
+- Si le courant n'est pas proportionnel à la tension (charge non résistive, ou TC sur une autre phase), l'analyse refuse et ne donne pas de filtre.
+- Une note indique quand la fin de la queue du TC ne peut pas être confirmée avec 10 bits (queue trop courte devant la résolution).
+- Les impulsions des 10 premières secondes, avec un dépassement du tampon, ou sans courant (thermostat du chauffe-eau coupé), sont écartées et listées. S'il reste moins de 4 impulsions, l'analyse refuse.
+
+## Fichiers
+
+- `main.cpp` : le croquis (commandes `F` filtre, `B` motif, `R` durée, lignes d'en-tête, `#BEGIN`/`#END`).
+- `sample_path.h`, `chain_layout.h`, `burst_pattern.h`, `frame.h`, `ring_buffer.h` : la chaîne d'échantillons comme le firmware, la disposition des voies, le motif, le format des trames, le tampon.
+- `test/` : tests natifs (`pio test -e native`).
+- Le firmware n'est pas modifié : le croquis inclut `ct_filter.h` et `load_map.h` de `Mk2_1phase_RFdatalog_temp/`.
+
+## Partagé avec PVRouter-3-phase
+
+Les mêmes fichiers sont dans [PVRouter-3-phase](https://github.com/FredM67/PVRouter-3-phase) : `main.cpp`, `burst_pattern.h`, `chain_layout.h`, `frame.h`, `ring_buffer.h`, `sample_path.h`, `test/` et `analysis/ct_recorder/`. Seuls `platformio.ini` et les README diffèrent. Une modification de l'un de ces fichiers va dans les deux dépôts. L'analyse lit le routeur, la carte et le TC enregistré dans l'en-tête de l'enregistrement, et donne les réglages de ce firmware : ici ceux de votre carte, ou aucune ligne de `calibration.h` pour CT2.
