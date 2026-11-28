@@ -1025,6 +1025,63 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "5e92c0b1d0816f6f9e65d8ee6c3582ef68fcab33",
+   "date": "2026-11-28T22:59:56+01:00",
+   "message": "chore: RST tools to obsolete, workspace with the receiver, one root .gitignore (#53)\n\n* chore: move the RST raw sample tools to obsolete/Robin, workspace with the receiver\n\nRST_104us_dev and RST_375us_dev are Robin Emley's raw sample tools, unchanged\nsince he published them. They move from dev/ to obsolete/Robin/, next to his\nother sketches, as pure renames; NOTICE says so. The VS Code workspace drops\ntheir two entries and gains the RemoteLoadReceiver folder, which it was\nmissing. graph.json is rebuilt for the moved header.\n\nSame change as PVRouter-3-phase #277.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* chore: one root .gitignore for the PlatformIO and VS Code files\n\nThe five project folders each had a copy of the same PlatformIO template.\nThe root .gitignore now holds those rules for every folder (.pio/ and the\nVS Code browse database, launch.json and ipch/), and the copies go.\nc_cpp_properties.json was already ignored at the root. sim/.gitignore stays:\nits rules are specific to the simulator.\n\nSame change as PVRouter-3-phase #277.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/5e92c0b1d0816f6f9e65d8ee6c3582ef68fcab33",
+   "sizes": {
+    "basic": {
+     "flash": 9194,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21596,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13736,
+     "ram": 487
+    },
+    "basic, IoT": {
+     "flash": 9194,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9096,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09
+   }
   }
  ]
 }
