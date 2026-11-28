@@ -8,12 +8,8 @@
 			"path": "Mk2_1phase_RFdatalog_temp"
 		},
 		{
-			"name": "CT Analyzer free-running",
-			"path": "dev/RST_104us_dev"
-		},
-		{
-			"name": "CT Analyzer 125us",
-			"path": "dev/RST_375us_dev"
+			"name": "Remote load receiver",
+			"path": "RemoteLoadReceiver"
 		},
 	],
 	"settings": {
