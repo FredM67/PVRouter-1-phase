@@ -99,6 +99,8 @@ shipped `config.h`:
 
 ### Changed
 
+- **CT2 rating on the new board:** `f_ctRatingDiverted` defaults to 20 A instead of 50 A: CT2 only
+  sees the local loads. Enter the rating of your own CT2 there.
 - **Older sketches in `obsolete/`:** `Mk2_fasterControl_Full`, `Mk2_fasterControl_twoLoads_temp_1`,
   `Mk2_fasterControl_threeLoads_temp_1` and `Robin/` move to `obsolete/`, as in the 3-phase repository.
   CI no longer builds `Mk2_fasterControl_Full`; `dev/` stays where it is.

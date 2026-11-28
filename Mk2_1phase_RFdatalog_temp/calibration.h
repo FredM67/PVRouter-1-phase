@@ -3,7 +3,7 @@
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  * @brief Calibration values definition
  * @version 0.2
- * @date 2026-11-22
+ * @date 2026-11-28
  *
  * @copyright Copyright (c) 2023-2026
  *
@@ -53,12 +53,13 @@ inline constexpr float alphaOldBoard{ 0.0011 };
 // ---- New board (PcbVersion::NEW, rev. 6.0+) ----
 //
 // f_powerCal is given per amp of CT rating: f_powerCal = f_powerCalPerAmp x f_ctRating, so
-// changing a CT only means entering its rating. The default values suit 333 mV voltage-output CTs;
+// changing a CT only means entering its rating. The default values suit 333 mV voltage-output CTs,
+// 50 A for CT1 and 20 A for CT2, which only sees the local loads;
 // they come from the design of the board, corrected by the calibration of a first board (see
 // docs/calibration.md). With a current-output CT and a burden resistor R (YHDC SCT-013-000,
 // 2000:1), f_ctRating = 666 / R: the current giving 333 mV across the burden.
 inline constexpr float f_ctRating{ 50.0F };                  /**< rated current of CT1 (grid), in A */
-inline constexpr float f_ctRatingDiverted{ 50.0F };          /**< rated current of CT2 (diverted), in A */
+inline constexpr float f_ctRatingDiverted{ 20.0F };          /**< rated current of CT2 (diverted), in A */
 inline constexpr float f_powerCalPerAmp{ 0.00286405F };      /**< f_powerCal per A of CT rating */
 inline constexpr float f_voltageCalNewBoard{ 0.888065256F }; /**< volts per step */
 //

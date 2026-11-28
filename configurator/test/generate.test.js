@@ -169,7 +169,7 @@ test('calibration: the values of both boards, read from calibration.h', () => {
     powerCalDivertedOldBoard: 0.05,
     voltageCalOldBoard: 0.805653,
     ctRating: 50,
-    ctRatingDiverted: 50,
+    ctRatingDiverted: 20,
     powerCalPerAmp: 0.00286405,
     voltageCalNewBoard: 0.888065256,
   });
@@ -223,7 +223,7 @@ test('calibration, new board: f_powerCalPerAmp corrected, the CT ratings as ente
   assert.strictEqual(M.calibrationResult(m).power.toFixed(8), value);
   assert.deepStrictEqual(G.calibrationLines(m), [
     'inline constexpr float f_ctRating{ 50.0F };',
-    'inline constexpr float f_ctRatingDiverted{ 50.0F };',
+    'inline constexpr float f_ctRatingDiverted{ 20.0F };',
     `inline constexpr float f_powerCalPerAmp{ ${value}F };`,
     'inline constexpr float f_voltageCalNewBoard{ 0.888065256F };',
   ]);
@@ -244,28 +244,28 @@ test('calibration, new board: the diverted power corrects f_ctRatingDiverted, ne
     m.calibration.power = { router: 1000, meter: 1100 };
     m.calibration.diverted = { router: 500, meter: 450 };
   });
-  assert.strictEqual(M.calibrationResult(m).diverted.toFixed(3), '40.909'); // 50 x 0.9 / 1.1
+  assert.strictEqual(M.calibrationResult(m).diverted.toFixed(3), '16.364'); // 20 x 0.9 / 1.1
   const value = '0.00315046';
   assert.deepStrictEqual(G.calibrationLines(m), [
     'inline constexpr float f_ctRating{ 50.0F };',
-    'inline constexpr float f_ctRatingDiverted{ 40.909F };',
+    'inline constexpr float f_ctRatingDiverted{ 16.364F };',
     `inline constexpr float f_powerCalPerAmp{ ${value}F };`,
     'inline constexpr float f_voltageCalNewBoard{ 0.888065256F };',
   ]);
   const text = calibrationFile();
   const out = G.calibrationH(m);
-  assert.strictEqual(out, withValue(withValue(text, 'f_ctRatingDiverted', '40.909F'), 'f_powerCalPerAmp', `${value}F`));
+  assert.strictEqual(out, withValue(withValue(text, 'f_ctRatingDiverted', '16.364F'), 'f_powerCalPerAmp', `${value}F`));
   assert.strictEqual(changedLines(text, out).length, 2, 'every other byte untouched');
   assert.strictEqual(M.calibrationValue(out, 'f_ctRating'), 50, 'CT1: never corrected');
 
   // no grid reading: the diverted ratio alone
   m.calibration.power = { router: null, meter: null };
-  assert.strictEqual(M.calibrationResult(m).diverted.toFixed(1), '45.0');
-  assert.strictEqual(G.calibrationH(m), withValue(text, 'f_ctRatingDiverted', '45.0F'));
+  assert.strictEqual(M.calibrationResult(m).diverted.toFixed(1), '18.0');
+  assert.strictEqual(G.calibrationH(m), withValue(text, 'f_ctRatingDiverted', '18.0F'));
   // no current f_powerCalPerAmp: no grid correction either
   m.calibration.power = { router: 1000, meter: 1100 };
   m.calibration.powerCalPerAmp = null;
-  assert.strictEqual(M.calibrationResult(m).diverted.toFixed(1), '45.0');
+  assert.strictEqual(M.calibrationResult(m).diverted.toFixed(1), '18.0');
 });
 
 test('calibration: the CT ratings with up to 3 decimals, trailing zeros dropped (50.0F stays 50.0F)', () => {
