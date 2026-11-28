@@ -1082,6 +1082,63 @@
     "mult_asm: mult16x8_q8 per op": 27.16,
     "mult_asm: ISR simulation per sample": 132.09
    }
+  },
+  {
+   "commit": "16c41e09699b97e15c92c934e130e1a38ed2773e",
+   "date": "2026-11-28T23:58:10+01:00",
+   "message": "feat: the CT2 rating defaults to 20 A on the new board (#54)\n\nCT2 only sees the local loads, so f_ctRatingDiverted now defaults to 20 A\ninstead of the 50 A of CT1. calibration.h and both Readmes say so; the\nconfigurator tests and compile-fail cases 79 and 82, which read the shipped\ncalibration.h, follow the new value. The firmware is not released yet: no\nuser setting breaks.\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/16c41e09699b97e15c92c934e130e1a38ed2773e",
+   "sizes": {
+    "basic": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21588,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13728,
+     "ram": 487
+    },
+    "basic, IoT": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9088,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
