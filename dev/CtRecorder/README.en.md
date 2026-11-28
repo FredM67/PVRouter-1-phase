@@ -11,7 +11,7 @@ A standalone sketch that records the router's own ADC chain (one voltage and one
 ## Wiring
 
 - Only the load of the recorded pair is connected and driven. The other loads are off.
-- The load is driven by pin 5 (the first load of the shipped configuration), through the router's zero-crossing triac or SSR output, not a relay. Pins 6 and 7 are held OFF.
+- The load is driven by pin 5 (the first load of the shipped configuration) on the OLED and new boards, by pin 4 (the triac trigger) on the 7-segment board, whose display uses pins 5 to 9; through the router's zero-crossing triac or SSR output, not a relay. Pins 6 and 7 are held OFF. For another pin, set `-D CTR_LOAD_PIN=<pin>` in the environment in `platformio.ini` (D2 to D13, not D6 or D7).
 - A resistive load (water heater) is the reference.
 - The recorded pair is V/CT1, or V/CT2 with the `_ct2` environments. The firmware filters CT1 only: a CT2 recording measures its CT, for information.
 - The recorded CT must see the load's current only. CT1 is the grid CT: it sees the whole house and the PV export. Clamp the CT around the water heater's supply cable only. Otherwise, record with everything else off and no PV (at night, for instance). CT2 normally sees only the diverted loads.

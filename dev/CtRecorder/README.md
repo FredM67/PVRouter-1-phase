@@ -11,7 +11,7 @@ Un croquis autonome qui enregistre la chaîne ADC du routeur (une tension et un 
 ## Câblage
 
 - Seule la charge de la paire enregistrée est branchée et pilotée. Les autres charges sont éteintes.
-- La charge est pilotée par la broche 5 (la première charge de la configuration livrée), à travers la sortie triac ou SSR à passage par zéro du routeur, pas un relais. Les broches 6 et 7 restent à l'état OFF.
+- La charge est pilotée par la broche 5 (la première charge de la configuration livrée) sur les cartes OLED et nouvelle, par la broche 4 (la commande du triac) sur la carte à afficheur 7 segments, dont l'afficheur utilise les broches 5 à 9 ; à travers la sortie triac ou SSR à passage par zéro du routeur, pas un relais. Les broches 6 et 7 restent à l'état OFF. Pour une autre broche, réglez `-D CTR_LOAD_PIN=<broche>` dans l'environnement de `platformio.ini` (D2 à D13, ni D6 ni D7).
 - Une charge résistive (chauffe-eau) sert de référence.
 - La paire enregistrée est V/CT1, ou V/CT2 avec les environnements `_ct2`. Le firmware ne filtre que CT1 : un enregistrement de CT2 mesure son TC, pour information.
 - Le TC enregistré ne doit voir que le courant de la charge. CT1 est le TC du réseau : il voit toute la maison et l'export du PV. Placez le TC autour du seul câble d'alimentation du chauffe-eau. Sinon, enregistrez avec tout le reste éteint et sans PV (la nuit, par exemple). CT2 ne voit normalement que les charges routées.
