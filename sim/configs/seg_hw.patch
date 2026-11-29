@@ -3,7 +3,7 @@ OLD_SEG board through its pin-saving chips (SEG_HW: D5 to D9 and A0 to A2), refr
 interrupt; the three loads move to D10, D11 and D12 (the override pin stays on D4). The board
 file of the target remaps the scenarios' load pins D5-D7 onto them (grid_sim 'remap').
 
-  PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh OLD_SEG
+  export PVR_SIM_BUILD=1; sh sim/configs/sim_config.sh OLD_SEG
   sed -n '/^diff --git/,$p' sim/configs/seg_hw.patch | patch -p1
   sed -n '/^diff --git/,$p' sim/configs/temperature.patch | patch -p1
   PLATFORMIO_BUILD_DIR=.pio/build-seg-temp pio run --project-dir Mk2_1phase_RFdatalog_temp -e basic
