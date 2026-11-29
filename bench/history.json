@@ -1196,6 +1196,63 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "e31449556d81ae7786a178fb7fdc6af239a6939d",
+   "date": "2026-11-29T15:50:44+01:00",
+   "message": "docs: export PVR_SIM_BUILD in the simulator build commands; two stale sim notes (#56)\n\nPVR_SIM_BUILD is read by inject_sketch_name.py during pio run, not by\nsim_config.sh: 'PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh' set it for\nthe script only. CLAUDE.md, docs/testing.md and the patch headers now\nexport it, as sim/README.md does. The README's limits said the scenarios\nmatch the default config.h with three loads: the default has one,\nsim_config.sh (three_loads.sh) adds the others. The Makefile said the\nRemoteLoadReceiver sources are not in this repository: they are.\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/e31449556d81ae7786a178fb7fdc6af239a6939d",
+   "sizes": {
+    "basic": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21588,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13728,
+     "ram": 487
+    },
+    "basic, IoT": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9088,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09
+   }
   }
  ]
 }
