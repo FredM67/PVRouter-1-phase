@@ -49,7 +49,7 @@ new check in `validation.h` gets a case here. Details in the header of
 ## Grid simulator
 
 ```bash
-PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh   # before every firmware build for the simulator
+export PVR_SIM_BUILD=1; sh sim/configs/sim_config.sh   # before every firmware build for the simulator
 (cd Mk2_1phase_RFdatalog_temp && pio run -e basic)
 make -C sim check                              # OLD_SEG; see sim/README.md for the other targets
 ```

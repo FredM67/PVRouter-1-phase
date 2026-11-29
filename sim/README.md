@@ -237,7 +237,7 @@ The firmware's datalog starts about 11 s after power-up (banner, then the start-
 
 ## Limits
 
-- **Firmware configuration**: the scenarios match the default `config.h` (3 local loads on D5-D7, override pin D4), `scenarios/rf` matches `configs/remote_loads.patch` and `scenarios/relays` matches `configs/relays.patch`. Another configuration needs its own `common.scn`.
+- **Firmware configuration**: the scenarios match the `config.h` that `sim_config.sh` leaves (3 local loads on D5-D7 from `configs/three_loads.sh`, override pin D4; the default `config.h` has one load), `scenarios/rf` matches `configs/remote_loads.patch` and `scenarios/relays` matches `configs/relays.patch`. Another configuration needs its own `common.scn`.
 - **Analog front end**: the counts follow the calibration, not a model of the CTs, burdens and dividers of each board; the summary shows the resulting swing on each input.
 - **RF**: a frame either arrives intact or is lost; no range, interference, collisions or corrupted frames. The channel always looks free to carrier sense.
 - **Ideal signals**: pure sine waves, no ADC noise, no CT phase error or high-pass behaviour (which the CT1 filter of the old boards offsets), no harmonics.

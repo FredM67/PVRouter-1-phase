@@ -55,7 +55,7 @@ SCN    ?= scenarios/surplus_step.scn
 BOARD  ?= OLD_SEG
 OUT    ?= out
 # remote units running the receiver firmware in scenarios/rf (node IDs of configs/remote_loads.patch):
-# none by default, the RemoteLoadReceiver sources are not in this repository
+# none by default (the receiver sources are in ../RemoteLoadReceiver, see RX_SRC)
 RX_NODES ?=
 RX_SRC   ?= ../RemoteLoadReceiver
 RX_DIR   ?= $(OUT)/receivers

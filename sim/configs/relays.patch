@@ -7,7 +7,7 @@ pin is D2, the rotation pin is D12 and the dual tariff pin is D11 (all active LO
 LOW, so peak when left alone); the three loads form one rotation group. Without RF, D2 and
 D10 to D13 are free; every pin is below 14, as the firmware requires for these features.
 
-  PVR_SIM_BUILD=1 sh sim/configs/sim_config.sh
+  export PVR_SIM_BUILD=1; sh sim/configs/sim_config.sh
   sed -n '/^diff --git/,$p' sim/configs/relays.patch | patch -p1    # or git apply --unidiff-zero
   PLATFORMIO_BUILD_DIR=.pio/build-relays pio run --project-dir Mk2_1phase_RFdatalog_temp -e basic
   git checkout Mk2_1phase_RFdatalog_temp/config.h
