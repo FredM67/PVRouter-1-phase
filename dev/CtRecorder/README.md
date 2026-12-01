@@ -102,6 +102,17 @@ L'analyse mesure l'erreur d'énergie sur les cycles ON de chaque impulsion. Pour
 - Une note indique quand la fin de la queue du TC ne peut pas être confirmée avec 10 bits (queue trop courte devant la résolution).
 - Les impulsions des 10 premières secondes, avec un dépassement du tampon, ou sans courant (thermostat du chauffe-eau coupé), sont écartées et listées. S'il reste moins de 4 impulsions, l'analyse refuse.
 
+## CT court-circuité : la fuite de V dans I
+
+Avec l'entrée d'un CT court-circuitée, le datalog devrait afficher 0 W ; un watt environ signifie qu'un peu de la tension atteint l'entrée de courant. `ct_recorder.leak` la mesure sur un enregistrement fait avec l'entrée du CT court-circuitée :
+
+```bash
+cd analysis
+python -m ct_recorder.leak shorted.ctr --powercal 0.05
+```
+
+`--powercal` est le f_powerCal du CT enregistré. Il affiche la puissance que le firmware calcule à partir des échantillons (au signe de l'ISR : le datalog affiche l'opposé), le taux de fuite de V dans I et les codes de courant vus, sur tous les cycles puis selon l'état de la charge. Enregistrez CT1 ou CT2 avec l'environnement correspondant. Un cas traité, sur les trois phases d'une carte triphasée récente (en anglais) : [PVRouter-3-phase, `analysis/shorted_ct_leak/`](https://github.com/FredM67/PVRouter-3-phase/tree/dev/analysis/shorted_ct_leak).
+
 ## Fichiers
 
 - `main.cpp` : le croquis (commandes `F` filtre, `B` motif, `R` durée, lignes d'en-tête, `#BEGIN`/`#END`).
