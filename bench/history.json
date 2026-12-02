@@ -1253,6 +1253,63 @@
     "mult_asm: mult16x8_q8 per op": 27.16,
     "mult_asm: ISR simulation per sample": 132.09
    }
+  },
+  {
+   "commit": "88daf7ae7fa8b8ecd878b75c87eda429427cbe8b",
+   "date": "2026-12-02T11:06:46+01:00",
+   "message": "feat: ct_recorder.leak measures the voltage leaking into a shorted current input (#58)\n\n* feat: ct_recorder.leak measures the voltage leaking into a shorted current input\n\nPorted from PVRouter-3-phase. ct_recorder.leak reads a recording made with the CT\ninput shorted and prints the power the firmware computes from it, the leak ratio of\nV into I and the current codes, split by the load state. It takes the sample spacing\nfrom the header (312 us here). The worked case, on a 3-phase board, is in\nPVRouter-3-phase: analysis/shorted_ct_leak/.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* fix: ct_recorder.leak averages V x I over the samples, as the datalog does\n\nPorted from PVRouter-3-phase (#282). mean_vi was the mean of the cycle means,\neach cycle weighted the same whatever its sample count; the datalog divides its\nsum by the sample sets, and the leak ratio already averaged over the samples. The\ncycle means still give the standard error.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/88daf7ae7fa8b8ecd878b75c87eda429427cbe8b",
+   "sizes": {
+    "basic": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21588,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13728,
+     "ram": 487
+    },
+    "basic, IoT": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9088,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
