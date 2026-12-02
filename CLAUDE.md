@@ -75,4 +75,6 @@ no gcc and no simavr.
   the PR links to.
 - **3-phase parity:** the firmware derives from `Mk2_3phase_RFdatalog_temp` of PVRouter-3-phase,
   with the same setting names, meaning and syntax; keep them aligned, and say in the PR when a
-  change is not ported (or not portable) to the other repository.
+  change is not ported (or not portable) to the other repository. The same goes for everything
+  else added here (skills in `.claude/`, scripts, CI, tools, docs): open the matching
+  PVRouter-3-phase PR in the same pass, adapted to its paths, and link the two PRs.
