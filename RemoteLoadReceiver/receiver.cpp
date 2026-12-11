@@ -65,6 +65,49 @@ inline constexpr uint16_t rfPinMask{ bit(RFConfig::RF_IRQ_PIN) | bit(RFConfig::R
 static_assert((loadPinMask & rfPinMask) == 0, "******** A load pin is wired to the RFM69 (D2, D10 to D13) ! Please check loadPins in your config.h ! ********");
 static_assert(!STATUS_LEDS_PRESENT || ((bit(GREEN_LED_PIN) | bit(RED_LED_PIN)) & rfPinMask) == 0, "******** A status LED pin is wired to the RFM69 (D2, D10 to D13) ! Please check your config.h ! ********");
 
+/**
+ * @brief true if every output (loads, and the status LEDs when present) is on D0 to D13
+ * @details The remote unit uses the router PCB: A0 to A5 (D14 to D19) are its analog inputs.
+ *          The pin masks (setPinsAsOutput(), setPinsState()) only cover D0 to D13 anyway.
+ */
+constexpr bool outputPinsDigital()
+{
+  for (const auto pin : loadPins)
+  {
+    if (pin > 13) return false;
+  }
+  return !STATUS_LEDS_PRESENT || (GREEN_LED_PIN <= 13 && RED_LED_PIN <= 13);
+}
+
+/**
+ * @brief true if no two outputs (loads, and the status LEDs when present) share a pin
+ */
+constexpr bool outputPinsDistinct()
+{
+  uint32_t used{ 0 };
+  const uint8_t leds[]{ GREEN_LED_PIN, RED_LED_PIN };
+  for (const auto pin : loadPins)
+  {
+    if (pin < 32 && (used & (1UL << pin))) return false;
+    used |= pin < 32 ? 1UL << pin : 0;
+  }
+  if (STATUS_LEDS_PRESENT)
+  {
+    for (const auto pin : leds)
+    {
+      if (pin < 32 && (used & (1UL << pin))) return false;
+      used |= pin < 32 ? 1UL << pin : 0;
+    }
+  }
+  return true;
+}
+
+static_assert(outputPinsDigital(), "******** A0 to A5 (D14 to D19) are the analog inputs of the PCB: no load or status LED there (D3 to D9 only) ! Please check your config.h ! ********");
+
+static_assert((loadPinMask & (bit(0) | bit(1))) == 0, "******** D0 and D1 are the serial port: no load there ! Please check loadPins in your config.h ! ********");
+static_assert(!STATUS_LEDS_PRESENT || ((bit(GREEN_LED_PIN) | bit(RED_LED_PIN)) & (bit(0) | bit(1))) == 0, "******** D0 and D1 are the serial port: no status LED there ! Please check your config.h ! ********");
+static_assert(outputPinsDistinct(), "******** Two outputs (loads, status LEDs) share a pin ! Please check your config.h ! ********");
+
 // RFM69 radio instance
 RFM69 radio(RFConfig::RF_CS_PIN, RFConfig::RF_IRQ_PIN, RFConfig::IS_RFM69HW);
 

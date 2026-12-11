@@ -261,15 +261,15 @@
       if (r.logging && (!inRange(r.gatewayId, 1, 30) || r.gatewayId === r.routerId || ids.includes(r.gatewayId))) error('err.gatewayId', 'rf');
     }
 
-    // ---- remote units (receiver.cpp refuses D2 and D10-D13 too; D0/D1 and duplicates only here) ----
+    // ---- remote units (receiver.cpp has the same checks) ----
     for (let u = 1; u <= units; ++u) {
       const unit = m.units[u - 1];
       const count = M.loadsOfUnit(m, u);
       const field = `units.${u - 1}`;
       if (!count) continue;
       if (unit.loadPins.length < count) error('err.unitPins', field, { unit: u, count });
-      // D0/D1 serial, D2 and D10-D13 the RFM69
-      const ok = (p) => inRange(p, 3, 9) || inRange(p, 14, 19); // A0-A5 too
+      // D0/D1 serial, D2 and D10-D13 the RFM69, A0-A5 the analog inputs of the PCB
+      const ok = (p) => inRange(p, 3, 9);
       const pins = unit.loadPins.slice(0, count);
       const all = [...pins, ...(unit.statusLeds ? [unit.greenLed, unit.redLed] : [])];
       all.forEach((p) => {
