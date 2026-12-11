@@ -118,6 +118,14 @@ shipped `config.h`:
 
 ### Fixed
 
+- **9 dump loads, 9 relays and 9 temperature sensors at most:** the build refuses more, whatever
+  the output type, and so does the configurator. The IoT output numbers them with one digit
+  (`D1`..`D9`, `R1`..`R9`, `T1`..`T9`); a 10th was sent under a wrong tag.
+
+- **`togglePin()`** changes its pin in one instruction (a write to `PINx`): toggling from the main
+  loop could undo a load pin switched by the ADC interrupt in between, on the router and on the
+  remote unit.
+
 - **Relay filter longer than 255 datalog periods:** the build refuses it. The relay filter counts
   `RELAY_FILTER_DELAY * 60 / DATALOG_PERIOD_IN_SECONDS` datalog periods in 8 bits: 22 minutes or
   more at 5 s built silently with a much shorter filter (25 minutes gave 44 periods, under
