@@ -1424,6 +1424,63 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "9930c0c7f2ebfbef1bf63ab31e74eb646f9b84b8",
+   "date": "2026-12-11T17:08:23+01:00",
+   "message": "fix: an RFM69 that stops answering no longer hangs the main loop (#63)\n\n* fix: an RFM69 that stops answering no longer hangs the main loop\n\nPort of FredM67/PVRouter-3-phase#289.\n\nThe library's send() waits up to 1 s for a free channel, then with no limit for\nthe \"mode ready\" and \"packet sent\" flags: a module that stops answering during\nthe run (loose wire, brown-out, fault) froze the main loop for good, and with it\nthe override pins, the relays, the dual tariff, the display and the datalog.\n\nBoundedRFM69::sendBounded() (utils_rf.h) sends the same frame with a limit on\neach wait: 20 ms for a free channel, 10 ms for \"mode ready\", 50 ms for \"packet\nsent\". On a timeout the module is marked as not initialized: nothing more is\nsent until the retry of sendResults(), once per datalog period, has brought it\nup again. Used for the RF datalog and the remote loads.\n\nSimulator: 'rf_absent <t0> <t1>' makes the module silent over a window, and\nscenarios/rf/rf_fault.scn checks that the main loop keeps running meanwhile and\nthat the remote loads come back afterwards (it fails on dev).\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n* docs: CHANGELOG, the bounded RF send\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/9930c0c7f2ebfbef1bf63ab31e74eb646f9b84b8",
+   "sizes": {
+    "basic": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21588,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13988,
+     "ram": 489
+    },
+    "basic, IoT": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9088,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
