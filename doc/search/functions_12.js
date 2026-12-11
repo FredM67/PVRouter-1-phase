@@ -576,7 +576,7 @@ var searchData=
   ['todecimals_573',['toDecimals',['../namespaceSerialOutput.html#a92c5012053b5fe0d463a87a06be6fe40',1,'SerialOutput::toDecimals(float value, uint8_t decimals)'],['../namespaceSerialOutput.html#a5816467c6da976cf57b717e6f40ce0f4',1,'SerialOutput::toDecimals(const float(&amp;values)[N], uint8_t decimals)']]],
   ['tofixed_574',['toFixed',['../namespaceEnergy.html#a44bfabeeca8fe61512b44b54519707f5',1,'Energy']]],
   ['tofixedpersample_575',['toFixedPerSample',['../namespaceEnergy.html#a885b471812d2960dbe6740592c62d41a',1,'Energy']]],
-  ['togglepin_576',['togglePin',['../utils__pins_8h.html#aaec5db9d46ba784c4f16046e6deb6977',1,'utils_pins.h']]],
+  ['togglepin_576',['togglePin',['../utils__pins_8h.html#adab45134ec081b1e227788ca7f613194',1,'utils_pins.h']]],
   ['tohundredths_577',['toHundredths',['../namespaceDS18B20.html#ae74d41c356b743b6a5b1453c3e68dbb5',1,'DS18B20']]],
   ['tohundredthsofjoule_578',['toHundredthsOfJoule',['../namespaceEnergy.html#a993caf3ccf42a68629e46c31dc5fe885',1,'Energy']]],
   ['toleftaligned_579',['toLeftAligned',['../native_2test__power__rms__comparison_2test__main_8cpp.html#afe721670afe144dfacafe352ece28b08',1,'test_main.cpp']]],

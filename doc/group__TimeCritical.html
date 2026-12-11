@@ -226,7 +226,7 @@ Functions</h2></td></tr>
 <li>Counts the seconds without diversion, and signals a new mains cycle to the main code. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01172">1172</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01178">1178</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -272,7 +272,7 @@ Here is the caller graph for this function:</div>
 <p>Applies the decision: the ports of the local loads, the RF payloads, the absence count. </p>
 <p>The task after <a class="el" href="#ga1950a35c4c210dae480943adca0a3c88" title="Updates the physical load states based on logical load priorities and states.">updatePhysicalLoadStates()</a>, on the next CT2 call. </p>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00878">878</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00884">884</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -353,7 +353,7 @@ Here is the caller graph for this function:</div>
 <li>Once the persistence counter exceeds a predefined threshold, the polarity is confirmed. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00700">700</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00706">706</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -390,7 +390,7 @@ Here is the caller graph for this function:</div>
 <li>The energy counted goes into the datalog sum too, for the average diverted power. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01092">1092</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01098">1098</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -436,7 +436,7 @@ Here is the caller graph for this function:</div>
 <p>Runs every pending cycle task at once, before new snapshots replace theirs. </p>
 <p>Only with a half cycle shorter than its tasks (a few sample sets), which a proper mains never gives. </p>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01290">1290</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01296">1296</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1051,7 +1051,7 @@ Here is the caller graph for this function:</div>
 <p>The task posted at the negative crossing. As <a class="el" href="structRobin.html" title="Robin&#39;s filter, verbatim from obsolete/Mk2_fasterControl_Full/processing.cpp (x256 scale).">Robin</a>'s "energyInBucket_long +
          averagePower": the first half's average power as one cycle's energy, in bucket units, through the table entry for 2n sample sets (no division). Outside N_MIN..N_MAX for 2n (no proper half cycle), no prediction: the bucket as it is. </p>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00956">956</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00962">962</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1133,7 +1133,7 @@ Here is the caller graph for this function:</div>
 <li>The instantaneous power is calculated and accumulated for the phase. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00616">616</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00619">619</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1180,7 +1180,7 @@ Here is the caller graph for this function:</div>
 <p>Copies the sums of the datalog period that just ended for the main code. </p>
 <p>The task after the cycle's power is in the datalog sum: the power, V^2 and the sample sets (taken on the last sample of the period), the ON counts of the loads and the diagnostics. Without CT2, it signals the main code that logging data are available. </p>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01115">1115</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01121">1121</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1241,7 +1241,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00663">663</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00669">669</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1282,7 +1282,7 @@ Here is the caller graph for this function:</div>
 
 <p>Copies the CT2 figures of the datalog period that just ended, then signals the main code. </p>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01149">1149</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01155">1155</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1345,7 +1345,7 @@ Here is the caller graph for this function:</div>
 <li><a class="el" href="#ga2db5f0533b47f46807c24bcf89ee9fb6" title="Counts the cycle&#39;s CT2 energy, the task after processDivertedEnergy().">countDivertedEnergy()</a> counts it on the next CT2 call. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01065">1065</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01071">1071</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1408,7 +1408,7 @@ Here is the caller graph for this function:</div>
 <li>Limits the bucket to its range, once the cycle's contribution is in. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00996">996</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01002">1002</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1490,7 +1490,7 @@ Here is the caller graph for this function:</div>
 <li>On phase 0, beyond the start-up period, the sum of the first half is taken for the prediction (<a class="el" href="fast__control_8h.html" title="Faster control: the load decision on the predicted energy, at mid-cycle.">fast_control.h</a>), which the next CT2 call computes (<a class="el" href="#ga7b3e259831c07547d2a8ac378d8eedde" title="Predicts the bucket at the end of the cycle, from the first half (fast_control.h).">predictEndOfCycle()</a>), for the decision a few sample sets later. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00922">922</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00928">928</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1603,7 +1603,7 @@ Here is the caller graph for this function:</div>
 <li>Posts the contribution, the CT2 energy, the rest of the bookkeeping and, at the end of a period, the copies. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01317">1317</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01323">1323</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1773,7 +1773,7 @@ Here is the caller graph for this function:</div>
 <li>For phase 0, it triggers the start of a new mains cycle and handles startup logic. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01370">1370</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01376">1376</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1877,7 +1877,7 @@ Here is the caller graph for this function:</div>
 <li>Adjusts energy thresholds and determines whether to add or remove loads. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00865">865</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00871">871</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1941,7 +1941,7 @@ Here is the caller graph for this function:</div>
 <li>Once the filters have settled, the startup period is over: the flags are set for normal operation. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00781">781</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00787">787</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1997,7 +1997,7 @@ Here is the caller graph for this function:</div>
 <li>The number of samples during the current mains cycle is incremented. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00734">734</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l00740">740</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2067,7 +2067,7 @@ Here is the caller graph for this function:</div>
 <li>Updates voltage-related metrics and increments the sample set count for phase 0. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01438">1438</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01444">1444</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2176,7 +2176,7 @@ Here is the caller graph for this function:</div>
 <p>Runs the first pending cycle task (<a class="el" href="namespaceCycleTask.html">CycleTask</a>), on a CT2 call. </p>
 <p>The dispatch only: each task is a call of its own (<a class="el" href="processing_8h.html" title="Public functions/variables of processing engine.">processing.h</a>), which saves only the registers it uses. </p>
 
-<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01226">1226</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="processing_8cpp_source.html#l01232">1232</a> of file <a class="el" href="processing_8cpp_source.html">processing.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
