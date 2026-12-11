@@ -2,7 +2,7 @@
  * @file receiver.cpp
  * @brief Implementation of Remote Load Receiver functions
  * @version 2.0
- * @date 2026-11-21
+ * @date 2026-12-11
  * @author Frédéric Metrich (frederic.metrich@live.fr)
  *
  * @copyright Copyright (c) 2025-2026
@@ -43,6 +43,27 @@ void disableWatchdogAtBoot()
   MCUSR = 0;
   wdt_disable();
 }
+
+/**
+ * @brief The RFM69 pins, as the remote unit PCB wires them
+ * @details Not a setting: the traces fix them. A config_rf.h written before they moved here
+ *          still defines them: the build stops on a redefinition, delete the two lines from
+ *          your config_rf.h.
+ */
+namespace RFConfig
+{
+inline constexpr uint8_t RF_CS_PIN{ 10 }; /**< SPI Chip Select, D10 (moved from config_rf.h: delete it there) */
+inline constexpr uint8_t RF_IRQ_PIN{ 2 }; /**< Interrupt, D2 = INT0 (moved from config_rf.h: delete it there) */
+}
+
+static_assert(RFConfig::RF_IRQ_PIN == 2, "******** The remote unit PCB wires RF_IRQ_PIN to D2 ! Please check receiver.cpp ! ********");
+static_assert(RFConfig::RF_CS_PIN == 10, "******** The remote unit PCB wires RF_CS_PIN to D10 ! Please check receiver.cpp ! ********");
+
+/** @brief The pins the RFM69 uses: its IRQ and chip select, and the SPI bus (D11 to D13) */
+inline constexpr uint16_t rfPinMask{ bit(RFConfig::RF_IRQ_PIN) | bit(RFConfig::RF_CS_PIN) | bit(11) | bit(12) | bit(13) };
+
+static_assert((loadPinMask & rfPinMask) == 0, "******** A load pin is wired to the RFM69 (D2, D10 to D13) ! Please check loadPins in your config.h ! ********");
+static_assert(!STATUS_LEDS_PRESENT || ((bit(GREEN_LED_PIN) | bit(RED_LED_PIN)) & rfPinMask) == 0, "******** A status LED pin is wired to the RFM69 (D2, D10 to D13) ! Please check your config.h ! ********");
 
 // RFM69 radio instance
 RFM69 radio(RFConfig::RF_CS_PIN, RFConfig::RF_IRQ_PIN, RFConfig::IS_RFM69HW);

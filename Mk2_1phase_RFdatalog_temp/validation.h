@@ -392,6 +392,8 @@ static_assert(check_override_remote_targets(), "******** An override pin forces 
 static_assert(!DUAL_TARIFF || targetsAreOutputs(boostSchedule), "******** A scheduled boost forces something that is neither a local load nor a relay (is relay diversion on? REMOTE_LOAD() goes up to 7). Please check scheduledBoosts in your config.h ! ********");
 static_assert(!DUAL_TARIFF || targetsAreRemoteLoads(boostSchedule), "******** A scheduled boost forces a remote load that does not exist (REMOTE_LOAD() counts from 0). Please check scheduledBoosts in your config.h ! ********");
 
+static_assert(!RF_CHIP_PRESENT || RFConfig::RF_IRQ_PIN == 2, "******** The router PCB wires RF_IRQ_PIN to D2 ! Please check utils_rf.h ! ********");
+static_assert(!RF_CHIP_PRESENT || RFConfig::RF_CS_PIN == 10, "******** The router PCB wires RF_CS_PIN to D10 ! Please check utils_rf.h ! ********");
 static_assert(!(RF_CHIP_PRESENT && ((check_pins().used & 0x3C04) != 0)), "******** Pins from RF chip are reserved ! Please check your config ! ********");
 // the RF chip takes D2 and D10 to D13: the 7-segment display without the pin-saving chips takes D2, D10 and D13
 static_assert(!(RF_CHIP_PRESENT && ((displayPinMask & 0x3C04) != 0)), "******** Duplicate pin definition ! The display uses pins that the RF chip needs (D2, D10 to D13): use TYPE_OF_DISPLAY SEG_HW or no RF. Please check your config ! ********");

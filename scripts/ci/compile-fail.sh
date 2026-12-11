@@ -4,9 +4,10 @@
 # each one with the expected static_assert message: a check that lets a wrong setting
 # through, or rejects a good one, shows up here instead of on someone's water heater.
 #
-# Each case in compile-fail/*.sh edits the shipped config*.h and calibration.h with 'replace' (and the
-# helpers below), and sets 'expect' to a part of the static_assert message. An empty
-# 'expect' means the settings are good and the build must succeed.
+# Each case in compile-fail/*.sh edits the shipped config*.h and calibration.h with 'replace'
+# (utils_rf.h with 'replace_rf_pins', and the helpers below), and sets 'expect' to a part of
+# the static_assert message. An empty 'expect' means the settings are good and the build must
+# succeed.
 #
 # 'expect' is looked for in the compiler's own error lines only (gcc: '<file>:<line>:<col>:
 # error: static assertion failed: <message>', also '#error' and ordinary errors), never in
@@ -28,7 +29,7 @@ src="$work/Mk2_1phase_RFdatalog_temp"
 mkdir -p "$src"
 (cd "$repo/Mk2_1phase_RFdatalog_temp" && tar --exclude=./.pio -cf - .) | (cd "$src" && tar -xf -)
 mkdir -p "$work/shipped"
-cp "$src"/config*.h "$src"/calibration.h "$work/shipped/"
+cp "$src"/config*.h "$src"/calibration.h "$src"/utils_rf.h "$work/shipped/"
 
 # Replaces 'old' by 'new' in config*.h; 'old' must appear exactly once, so a case can't go
 # stale silently when the shipped config changes.
@@ -47,6 +48,18 @@ replace() {
   fi
   content=$(<"$target")
   printf '%s\n' "${content/"$old"/"$new"}" > "$target"
+}
+
+# Replaces 'old' by 'new' in utils_rf.h (the RFM69 pins, fixed by the PCB); 'old' once, as above.
+replace_rf_pins() {
+  local old=$1 new=$2 f="$src/utils_rf.h" content
+  content=$(<"$f")
+  if [ "${content//"$old"/}" == "$content" ]; then
+    echo "replace_rf_pins: '$old' not found in utils_rf.h"
+    stale=1
+    return 0
+  fi
+  printf '%s\n' "${content/"$old"/"$new"}" > "$f"
 }
 
 # The shipped config has one local load, on D5. 'loads N MAP [PRIORITIES]' sets N loads: MAP is the
