@@ -67,6 +67,11 @@ no gcc and no simavr.
 - **Pins:** no feature on pins 14 and above (A0–A5 are the analog inputs, the display or the I2C
   bus); `validation.h` refuses them. The boards differ: `PcbVersion::OLD_SEG` reads its CTs on
   A4/A5, so it has no OLED (I2C).
+- **Configurator:** `configurator/` must always match exactly what the firmware accepts: every
+  check, limit, allowed value and default of `validation.h` and `config.h` has its twin in
+  `validate.js`, `model.js` and the inputs of `app.js`, no stricter and no looser. Any change
+  to a check or a limit in the firmware, even with no new setting, changes the configurator
+  and its tests in the same PR (the `new-setting` skill lists the files).
 - **Warnings:** the build must stay warning-free. Keep the narrow types (`uint8_t`, …); when a
   loop count can be 0, write the loop with `!=` rather than casting to `int`.
 - **Settings:** every user setting is checked at compile time in `validation.h`; a new check
