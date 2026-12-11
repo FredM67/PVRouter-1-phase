@@ -125,6 +125,13 @@ shipped `config.h`:
   when it differs from `RELAY_FILTER_DELAY` or is the default 10 minutes; the configurator
   refuses a filter over 255 periods too (5 minutes or more with a 1 s datalog period).
 
+- **RF module that stops answering:** a send no longer waits for ever. The library waits with no
+  limit for the module's "mode ready" and "packet sent" flags: an RFM69 failing during the run
+  (loose wire, brown-out) froze the main loop, and with it the override pins, the relays, the dual
+  tariff, the display and the datalog. Each wait now has a limit (20 ms for a free channel instead
+  of 1 s, 10 ms and 50 ms for the flags); after a timeout nothing is sent until the module has
+  been initialized again, tried once per datalog period.
+
 - **Start-up banner:** the calibration is printed as `calibration.h` has it, under its names
   there: `f_ctRating`, `f_powerCalPerAmp` and `f_voltageCalNewBoard` on the new board,
   `f_powerCalOldBoard` and `f_voltageCalOldBoard` on the old ones, and for CT2, when present,
