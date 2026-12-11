@@ -15,7 +15,7 @@
  * - **Watchdog**: Toggles a pin to indicate system activity.
  *
  * @version 0.1
- * @date 2026-11-21
+ * @date 2026-12-11
  *
  * @copyright Copyright (c) 2023-2026
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -108,7 +108,9 @@ OverrideMasks getDualTariffForcingBitmask(const bool bOffPeak, const int16_t cur
  * - Remote bitmask controls remote loads (bit n = remote load n).
  * - Then applies dual tariff forcing using bitwise OR operation (local and remote).
  * - OR operation ensures external overrides take precedence (1|x = 1).
- * - Function is called atomically to prevent race conditions with ISR.
+ * - Returns private copies: the caller writes them to the shared variables. Those writes are not
+ *   atomic (the local mask is 16 bits): the ISR may see a mask half-updated for one mains cycle
+ *   when an override changes pins on both ports, which is harmless.
  *
  * @ingroup GeneralProcessing
  */
@@ -244,7 +246,7 @@ void proceedRotation()
  * - Detects transitions between off-peak and on-peak periods using the dual tariff pin.
  * - Triggers automatic priority rotation when entering off-peak period.
  * - Logs transitions between tariff periods for debugging purposes.
- * - Load forcing logic (including temperature conditions) is handled atomically in getOverrideBitmask().
+ * - Load forcing logic (including temperature conditions) is handled in getOverrideBitmask().
  *
  * @ingroup GeneralProcessing
  */
@@ -289,7 +291,7 @@ bool proceedDualTariffLogic()
  *   `proceedDualTariffLogic` rotates when off-peak starts instead.
  * - The rotation pin is read every second, forced or not: a press during forcing is dropped,
  *   not carried over to its end.
- * - Override logic (external pins + dual tariff forcing) is handled atomically in getOverrideBitmask().
+ * - Override logic (external pins + dual tariff forcing) is handled in getOverrideBitmask().
  *
  * @ingroup GeneralProcessing
  */
@@ -353,7 +355,9 @@ void setup()
   initializeProcessing();
 
   // The control inputs are then read once per second: read them now, before the first load decision
-  Shared::b_diversionEnabled = !isRouterOff() && isDiversionEnabled();
+  const bool bRouterOff{ isRouterOff() };
+  const bool bDiversionPinEnabled{ isDiversionEnabled() };
+  Shared::b_diversionEnabled = !bRouterOff && bDiversionPinEnabled;
 
   logLoadPriorities();
 
@@ -522,10 +526,12 @@ void handlePerSecondTasks(bool &bOffPeak, int16_t &iTemperature_x100)
   }
 
   // Router OFF: no forcing and no diversion, so every load and relay is OFF
+  // both pins are read every second, even with the router OFF (pin_edges.h)
   const bool bRouterOff{ isRouterOff() };
-  const bool bDiversionEnabled{ !bRouterOff && isDiversionEnabled() };
+  const bool bDiversionPinEnabled{ isDiversionEnabled() };
+  const bool bDiversionEnabled{ !bRouterOff && bDiversionPinEnabled };
 
-  // Get complete override bitmasks atomically (external pins + dual tariff forcing)
+  // The complete override bitmasks (external pins + dual tariff forcing), in private copies
   const OverrideMasks privateOverrideMasks{ bRouterOff ? OverrideMasks{ 0, 0 } : getOverrideBitmask(bOffPeak, iTemperature_x100) };
 
   if constexpr (RELAY_DIVERSION)
