@@ -47,5 +47,6 @@ var searchData=
   ['none_44',['NONE',['../config__types_8h.html#abae0c89d2fddaf30f9be86f76ba671c9ab50339a10e1de285ac99d4c3990b8693',1,'NONE:&#160;config_types.h'],['../namespaceTempSchedule.html#a2873761ced053259bab7b235a274e6f8ab50339a10e1de285ac99d4c3990b8693',1,'TempSchedule::NONE']]],
   ['nooutput_45',['NoOutput',['../structRelayLogic_1_1NoOutput.html',1,'RelayLogic']]],
   ['normal_46',['NORMAL',['../types_8h.html#aae913bd32d3b848f4a5ba5b9d32e9a1fa1e23852820b9154316c7c06e2b7ba051',1,'types.h']]],
-  ['note_47',['Note',['../ewma__avg_8hpp.html#note',1,'']]]
+  ['note_47',['Note',['../ewma__avg_8hpp.html#note',1,'']]],
+  ['now_48',['now',['../classSharedRF_1_1BoundedRFM69.html#ae78dd9cd1c7194c2b851b4b269f445d7',1,'SharedRF::BoundedRFM69']]]
 ];
