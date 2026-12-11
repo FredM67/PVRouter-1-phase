@@ -1367,6 +1367,63 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "51b114c6902deefa5589950101ef9cfccb5679c6",
+   "date": "2026-12-11T16:59:51+01:00",
+   "message": "fix!: review findings: 9 loads at most, atomic pin toggle (#62)\n\n* fix!: review findings: 9 loads at most, atomic pin toggle\n\nPort of FredM67/PVRouter-3-phase#288.\n\n- 9 dump loads, 9 relays and 9 temperature sensors at most, whatever the output\n  type: the IoT frame numbers its lines with one digit. Checked in validation.h\n  (compile-fail cases 97 and 98) and in the configurator, whose rule was IoT-only\n  and whose load field went to 12\n- togglePin() writes the bit to PINx: one instruction, no read-modify-write of\n  PORTx that could undo a load pin written by the ADC interrupt (router and\n  RemoteLoadReceiver copies)\n- the router OFF and diversion pins are both read every second\n- comments: the samples are not saturated at the top ADC codes (choose the burden\n  accordingly), the override masks are not written atomically\n- utils.h no longer includes FastDivision.h\n- inject_sketch_name.py writes version.h as clang-format wants it\n- CLAUDE.md and the new-setting skill: the configurator must always match exactly\n  what the firmware accepts\n\nNot ported: the saturated total power (one phase here, no sum).\n\nBREAKING CHANGE: a config.h with more than 9 dump loads, relays or temperature\nsensors no longer builds.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n* docs: CHANGELOG, the review fixes\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/51b114c6902deefa5589950101ef9cfccb5679c6",
+   "sizes": {
+    "basic": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21588,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13728,
+     "ram": 487
+    },
+    "basic, IoT": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9088,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
