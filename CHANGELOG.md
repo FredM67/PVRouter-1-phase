@@ -102,7 +102,8 @@ shipped `config.h`:
 - **RFM69 pins:** `RF_CS_PIN` and `RF_IRQ_PIN` leave `config_rf.h`. The router PCB wires the
   module to D10 and D2, so they are no longer settings: they are in `utils_rf.h`, and the build
   refuses any other value. A `config_rf.h` that still has the two lines stops the build on
-  *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'*: delete them.
+  *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'*: delete them. The same goes for
+  `RemoteLoadReceiver/config_rf.h`: its PCB wires the module to the same pins, now in `receiver.cpp`.
 - **CT2 rating on the new board:** `f_ctRatingDiverted` defaults to 20 A instead of 50 A: CT2 only
   sees the local loads. Enter the rating of your own CT2 there.
 - **Older sketches in `obsolete/`:** `Mk2_fasterControl_Full`, `Mk2_fasterControl_twoLoads_temp_1`,
