@@ -1538,6 +1538,63 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "0b94e55635f20af9c1ff3420829f41b1b1603dc9",
+   "date": "2026-12-12T23:16:41+01:00",
+   "message": "fix: remote unit outputs on D3 to D9 only, not on the serial port or a shared pin (#65)\n\n* feat: the remote unit refuses outputs on the serial port or on a shared pin\n\nA load or a status LED on D0/D1 fights the serial port, and two outputs on one\npin drive each other. The configurator already refused both; receiver.cpp now\ndoes too, so a config.h edited by hand gets the same checks.\n\nPort of FredM67/PVRouter-3-phase#290.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n* fix: remote unit loads and LEDs on D3 to D9 only, A0 to A5 are analog inputs\n\nThe remote unit uses the router PCB, where A0 to A5 are the analog inputs.\nThe configurator still offered them for remote loads and status LEDs, and\nthe receiver could not drive them anyway: setPinsAsOutput() and\nsetPinsState() only cover D0 to D13, so A0/A1 set the crystal pins' DDRB bits,\nA2 to A5 fell out of the 16-bit mask, and switching the load only toggled the\ninput's pull-up. receiver.cpp now refuses any output above D13, and the\nconfigurator only offers D3 to D9.\n\nPort of FredM67/PVRouter-3-phase#290.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/0b94e55635f20af9c1ff3420829f41b1b1603dc9",
+   "sizes": {
+    "basic": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21588,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13988,
+     "ram": 489
+    },
+    "basic, IoT": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9088,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
