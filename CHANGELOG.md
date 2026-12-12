@@ -104,7 +104,9 @@ shipped `config.h`:
   refuses any other value. A `config_rf.h` that still has the two lines stops the build on
   *redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'*: delete them. The same goes for
   `RemoteLoadReceiver/config_rf.h`: its PCB wires the module to the same pins, now in `receiver.cpp`,
-  which also refuses a load or status LED on D2 or D10 to D13.
+  which also refuses a load or status LED outside D3 to D9 (D0 to D2 and D10 to D13 are taken, A0 to A5
+  are the analog inputs of the PCB), and two outputs on one pin. So does the configurator, which offered
+  A0 to A5 for remote units: the receiver could not drive them.
 - **CT2 rating on the new board:** `f_ctRatingDiverted` defaults to 20 A instead of 50 A: CT2 only
   sees the local loads. Enter the rating of your own CT2 there.
 - **Older sketches in `obsolete/`:** `Mk2_fasterControl_Full`, `Mk2_fasterControl_twoLoads_temp_1`,
