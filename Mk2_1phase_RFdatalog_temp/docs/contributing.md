@@ -2,7 +2,7 @@
 
 How to work on the router firmware. The workflow of the repository (branches, pre-commit hooks)
 is also in [CONTRIBUTING.md](../../CONTRIBUTING.md); the rules below come from
-[CLAUDE.md](../../CLAUDE.md) and [the firmware's CLAUDE.md](../CLAUDE.md), which the maintainers
+[AGENTS.md](../../AGENTS.md) and [the firmware's AGENTS.md](../AGENTS.md), which the maintainers
 follow too.
 
 ## Setup
