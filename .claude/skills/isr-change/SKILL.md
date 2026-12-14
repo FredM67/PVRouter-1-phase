@@ -62,5 +62,5 @@ longest call), ADMUX delay min and max, misfiled samples, overruns, flash and RA
 scenario results. Drop the change when a margin fails, a scenario that passed fails, flash grows,
 the slowest call gets longer, only the average improves, or a warning appears. Then also `pio test -e native` and `pio test -e uno_sim`
 (WSL) and clang-format 18.1.8. Update `Mk2_1phase_RFdatalog_temp/docs/performance.md` and the
-figures in `CLAUDE.md` / `sim/README.md` if they moved. Port to PVRouter-3-phase only after
+figures in `AGENTS.md` / `sim/README.md` if they moved. Port to PVRouter-3-phase only after
 measuring there, with its own `isr-change` skill: its ISR is different.
