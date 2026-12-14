@@ -54,7 +54,7 @@ Install **OneWire**, **RFM69** (LowPowerLab) and **U8g2** with the Library Manag
 - The work of the mains cycle stays spread over the CT2 calls (`CycleTask`).
 - Any ISR change is measured in the grid simulator (`ADC ISR max`, `ADMUX delay`,
   `misfiled samples`; [sim/README.md](../../sim/README.md)), against `dev`, with the procedure of
-  [.claude/skills/isr-change](../../.claude/skills/isr-change/SKILL.md). It must not add flash,
+  [.agents/skills/isr-change](../../.agents/skills/isr-change/SKILL.md). It must not add flash,
   lengthen the slowest call or bring the ADMUX write closer to its limits. The current figures
   are in [performance.md](performance.md).
 

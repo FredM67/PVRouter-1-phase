@@ -92,6 +92,11 @@ shipped `config.h`:
   hook rebuilds it on commits that change code, and skips when graphify is not installed; a merge
   driver merges it instead of a conflict. Setup in `scripts/README.md`.
 
+- **AI agents:** the guides are `AGENTS.md` (read by Codex, Copilot, Cursor...), which `CLAUDE.md` and
+  `GEMINI.md` import. The skills live in `.agents/skills/`; `.claude/skills/` and `.github/skills/` are
+  plain copies refreshed by `scripts/sync-agent-skills.sh` (pre-commit hook, `agent-skills` CI job),
+  not symlinks, which a ZIP download or a Windows clone would lose.
+
 - **CT recorder (`dev/CtRecorder`, `analysis/ct_recorder`):** the sketch and the Python tool of
   PVRouter-3-phase, which record the ADC chain and find the CT1 filter (`lpf_gainOldBoard` and
   `alphaOldBoard`, or the `NewBoard` pair); builds for CT1 and CT2 on the three boards. A CT2
