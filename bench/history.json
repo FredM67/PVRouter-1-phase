@@ -1652,6 +1652,63 @@
     "fastdivision: divu10(12345) per call": 41.01,
     "fastdivision: divmod10(12345678) per call": 130.05
    }
+  },
+  {
+   "commit": "c544ed1838db37ac7ebd7d8f69f8f71394ed4966",
+   "date": "2026-12-14T07:46:03+01:00",
+   "message": "chore: agent skills in .agents/skills, copied to .claude/skills and .github/skills (#68)\n\nThe skills move to .agents/skills/, the tool-neutral place ESPHome uses. Claude\nCode reads .claude/skills/ and GitHub Copilot .github/skills/: ESPHome points\nboth at .agents/skills/ with symlinks, but a symlink becomes a text file in a\nZIP download or in a Windows clone without symlink support, and the agent then\nfinds no skill, without a word.\n\nSo both are plain copies, refreshed by scripts/sync-agent-skills.sh: the\npre-commit hook (framework and plain) runs it when a commit touches a skill,\nand the agent-skills CI job fails when a copy differs. The script overwrites\nfiles in place and never removes the folders, which an editor or an agent\noften holds open on Windows.\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+   "url": "https://github.com/FredM67/PVRouter-1-phase/commit/c544ed1838db37ac7ebd7d8f69f8f71394ed4966",
+   "sizes": {
+    "basic": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, OLD_SEG, SEG_HW": {
+     "flash": 10716,
+     "ram": 417
+    },
+    "basic, OLD_OLED, OLED": {
+     "flash": 21998,
+     "ram": 844
+    },
+    "basic, NEW, OLED": {
+     "flash": 21588,
+     "ram": 841
+    },
+    "basic, remote loads": {
+     "flash": 13988,
+     "ram": 489
+    },
+    "basic, IoT": {
+     "flash": 9186,
+     "ram": 378
+    },
+    "basic, HumanReadable": {
+     "flash": 9088,
+     "ram": 358
+    }
+   },
+   "speed": {
+    "mult_asm: multS16x16_to32 per op": 44.58,
+    "mult_asm: multU16x16_to32 per op": 42.33,
+    "mult_asm: mult16x8_q8 per op": 27.16,
+    "mult_asm: ISR simulation per sample": 132.09,
+    "datalog: isqrt avg": 414,
+    "datalog: isqrt max": 420,
+    "datalog: sqrtScaled avg": 446,
+    "datalog: sqrtScaled max": 513,
+    "datalog: vrms avg": 568,
+    "datalog: vrms max": 652,
+    "datalog: watts avg": 156,
+    "datalog: watts max": 158,
+    "fastdivision: divu10 small per call": 41.02,
+    "fastdivision: divu10 medium per call": 42.02,
+    "fastdivision: divu10 large per call": 40.02,
+    "fastdivision: divmod10 small per call": 141.08,
+    "fastdivision: divmod10 large per call": 141.08,
+    "fastdivision: divu10(12345) per call": 41.01,
+    "fastdivision: divmod10(12345678) per call": 130.05
+   }
   }
  ]
 }
